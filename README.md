@@ -60,17 +60,6 @@ Hoạt động trên cả **Windows Home** và **Windows Pro**:
 - **Mã nguồn Playbook:** [Superlight/](Superlight/) · [AME Beta CLI](https://github.com/Ameliorated-LLC/trusted-uninstaller-cli/tree/public/TrustedUninstaller.CLI)
 - **Hỗ trợ & Báo lỗi:** [Discord](https://discord.gg/strikeos) · [GitHub Issues](https://github.com/nyxvergil/Superlight/issues)
 
-<details>
-<summary>Tự đóng gói lại từ mã nguồn (dành cho kỹ thuật viên)</summary>
-
-Chỉnh sửa các tệp cấu hình trong thư mục `Superlight/`, sau đó chạy lệnh sau bằng **7-Zip** từ bên trong thư mục `Superlight/`:
-
-```powershell
-7z a -t7z -mx=9 -pmalte -mhe=on Superlight.apbx playbook.conf playbook.png Configuration Executables
-```
-
-</details>
-
 ---
 
 ## Giấy phép
