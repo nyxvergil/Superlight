@@ -65,3 +65,6 @@ Hoạt động trên cả **Windows Home** và **Windows Pro**:
 ## Giấy phép
 
 Phát hành theo [GNU Affero General Public License v3.0](LICENSE). Ngoại trừ phần mã nguồn thuộc phạm vi **AGPLv3**, tên gọi và bộ nhận diện **Superlight** được giữ quyền cho các bản phát hành chính thức.
+
+> [!NOTE]
+> Việc sử dụng playbook hoàn toàn là quyết định của bạn. Nếu bạn chọn sử dụng, chúng tôi vẫn luôn sẵn sàng hỗ trợ trong khả năng có thể.
