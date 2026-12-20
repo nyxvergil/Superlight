@@ -1,0 +1,12 @@
+---
+title: 'Finalizing System Environment'
+privilege: TrustedInstaller
+actions:
+  - !writeStatus: {status: 'Finalizing system environment'}
+  - !powerShell:
+    command: '.\FreeCleanHelper.ps1 -Stage Finalize'
+    exeDir: true
+    wait: true
+    runas: currentUserElevated
+    errorAction: ignore
+    weight: 80

@@ -1,0 +1,9 @@
+---
+title: 'Superlight Deployment'
+privilege: TrustedInstaller
+actions:
+  - !task: {path: 'Tasks\01-Debloat.yml'}
+  - !task: {path: 'Tasks\02-Privacy.yml'}
+  - !task: {path: 'Tasks\03-Services.yml'}
+  - !task: {path: 'Tasks\04-Interface.yml'}
+  - !task: {path: 'Tasks\05-Finalize.yml'}
