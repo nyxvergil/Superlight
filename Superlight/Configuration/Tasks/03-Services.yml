@@ -14,7 +14,6 @@ actions:
   - !service: {name: 'bits', startup: 3, operation: change, errorAction: ignore}
   - !service: {name: 'UsoSvc', startup: 3, operation: change, errorAction: ignore}
   - !service: {name: 'WaaSMedicSvc', startup: 3, operation: change, errorAction: ignore}
-  - !service: {name: 'condrv', startup: 2, operation: change, errorAction: ignore}
   - !service: {name: 'edgeupdate', startup: 3, operation: change, option: '!keep-edge', errorAction: ignore}
   - !service: {name: 'edgeupdatem', startup: 4, operation: change, option: '!keep-edge', errorAction: ignore}
   - !service: {name: 'DiagTrack', startup: 4, operation: change, errorAction: ignore}
@@ -23,10 +22,6 @@ actions:
   - !service: {name: 'wercplsupport', startup: 4, operation: change, errorAction: ignore}
   - !service: {name: 'TroubleshootingSvc', startup: 4, operation: change, errorAction: ignore}
   - !service: {name: 'diagnosticshub.standardcollector.service', startup: 4, operation: change, errorAction: ignore}
-  - !service: {name: 'Telemetry', startup: 4, operation: change, errorAction: ignore}
-  - !service: {name: 'dps', startup: 4, operation: change, errorAction: ignore}
-  - !service: {name: 'WdiServiceHost', startup: 4, operation: change, errorAction: ignore}
-  - !service: {name: 'WdiSystemHost', startup: 4, operation: change, errorAction: ignore}
   - !service: {name: 'Wecsvc', startup: 4, operation: change, errorAction: ignore}
   - !service: {name: 'tcpipreg', startup: 4, operation: change, errorAction: ignore}
   - !service: {name: 'MapsBroker', startup: 4, operation: change, errorAction: ignore}
@@ -41,15 +36,9 @@ actions:
   - !service: {name: 'SensrSvc', startup: 3, operation: change, errorAction: ignore}
   - !service: {name: 'SensorDataService', startup: 3, operation: change, errorAction: ignore}
   - !service: {name: 'fhsvc', startup: 4, operation: change, errorAction: ignore}
-  - !service: {name: 'PcaSvc', startup: 4, operation: change, errorAction: ignore}
   - !service: {name: 'CscService', startup: 4, operation: change, errorAction: ignore}
   - !service: {name: 'RemoteRegistry', startup: 4, operation: change, errorAction: ignore}
   - !service: {name: 'AJRouter', startup: 4, operation: change, errorAction: ignore}
-  - !service: {name: 'WwanSvc', startup: 4, operation: change, errorAction: ignore}
-  - !service: {name: 'UCPD', startup: 4, operation: change, errorAction: ignore}
-  - !service: {name: 'dam', startup: 4, operation: change, errorAction: ignore}
-  - !service: {name: 'bam', startup: 4, operation: change, errorAction: ignore}
-  - !service: {name: 'GpuEnergyDrv', startup: 4, operation: change, errorAction: ignore}
   - !service: {name: 'TrkWks', startup: 4, operation: change, errorAction: ignore}
   - !service: {name: 'OneSyncSvc', startup: 4, operation: change, errorAction: ignore}
   - !service: {name: 'WbioSrvc', startup: 3, operation: change, errorAction: ignore}
@@ -90,11 +79,10 @@ actions:
   - !scheduledTask: {path: '\Microsoft\Windows\Maps\MapsUpdateTask', operation: disable, errorAction: ignore}
   - !scheduledTask: {path: '\Microsoft\Windows\HelloFace\FODCleanupTask', operation: disable, errorAction: ignore}
   - !scheduledTask: {path: '\Microsoft\Windows\CloudExperienceHost\CreateObjectTask', operation: disable, errorAction: ignore}
-  - !scheduledTask: {path: '\Microsoft\Windows\AppxDeploymentClient\UCPD velocity', operation: disable, errorAction: ignore}
   - !scheduledTask: {path: '\Microsoft\Windows\Diagnosis\Scheduled', operation: disable, errorAction: ignore}
   - !scheduledTask: {path: '\Microsoft\Windows\Diagnosis\RecommendedTroubleshootingScanner', operation: disable, errorAction: ignore}
   - !scheduledTask: {path: '\Microsoft\Windows\Windows Error Reporting\QueueReporting', operation: disable, errorAction: ignore}
-  - !scheduledTask: {path: '\Microsoft\Windows\Registry\RegIdleBackup', operation: disable, errorAction: ignore}
+  - !scheduledTask: {path: '\Microsoft\Windows\ErrorDetails\QueueReporting', operation: disable, errorAction: ignore}
   - !scheduledTask: {path: '\Microsoft\Windows\Flighting\FeatureConfig\ReconcileFeatures', operation: disable, errorAction: ignore}
   - !scheduledTask: {path: '\Microsoft\Windows\Flighting\FeatureConfig\UsageDataReporting', operation: disable, errorAction: ignore}
   - !scheduledTask: {path: '\Microsoft\Windows\Flighting\FeatureConfig\UsageDataFlushing', operation: disable, errorAction: ignore}
@@ -134,7 +122,13 @@ actions:
   - !scheduledTask: {path: '\Microsoft\Windows\Input\TouchPadSyncDataAvailable', operation: disable, errorAction: ignore}
   - !scheduledTask: {path: '\Microsoft\Windows\Input\syncpensettings', operation: disable, errorAction: ignore}
   - !scheduledTask: {path: '\Microsoft\Windows\Shell\ThemesSyncedImageDownload', operation: disable, errorAction: ignore}
-  - !scheduledTask: {path: '\Microsoft\Windows\Shell\sSyncedImageDownload', operation: disable, errorAction: ignore}
   - !scheduledTask: {path: '\Microsoft\Windows\WindowsAI\Recall\PolicyConfiguration', operation: disable, option: 'disable-ai-copilot', errorAction: ignore}
   - !scheduledTask: {path: '\Microsoft\Windows\WindowsAI\Settings\InitialConfiguration', operation: disable, option: 'disable-ai-copilot', errorAction: ignore}
   - !scheduledTask: {path: '\Microsoft\Windows\WindowsAI\Settings\SettingsConfiguration', operation: disable, option: 'disable-ai-copilot', errorAction: ignore}
+  - !powerShell:
+    command: "Get-ScheduledTask -ErrorAction SilentlyContinue | Where-Object { $_.TaskPath -like '*WindowsAI*' } | Disable-ScheduledTask -ErrorAction SilentlyContinue"
+    wait: true
+    runas: currentUserElevated
+    option: 'disable-ai-copilot'
+    errorAction: ignore
+    weight: 10

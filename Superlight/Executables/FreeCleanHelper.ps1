@@ -11,12 +11,6 @@ function Get-FreeOptionalFeaturePlan {
     param([hashtable]$CurrentStates)
     if ($null -eq $CurrentStates) { return @() }
     $actions = @()
-    foreach ($ef in @('DirectPlay', 'LegacyComponents')) {
-        if ($ef -match '^Microsoft-Hyper-V' -or $ef -match '^Printing-') { continue }
-        if ($CurrentStates.ContainsKey($ef) -and ([string]$CurrentStates[$ef] -match '^Disabled')) {
-            $actions += [pscustomobject]@{ FeatureName = $ef; Action = 'Enable' }
-        }
-    }
     foreach ($df in @('MicrosoftWindowsPowerShellV2', 'MicrosoftWindowsPowerShellV2Root', 'MSRDC-Infrastructure', 'WorkFolders-Client')) {
         if ($df -match '^Microsoft-Hyper-V' -or $df -match '^Printing-') { continue }
         if ($CurrentStates.ContainsKey($df) -and ([string]$CurrentStates[$df] -eq 'Enabled')) {
@@ -177,7 +171,10 @@ function Get-FreeShellUserSettings {
         @{ Path = 'Software\Microsoft\Input\Settings'; Name = 'IsVoiceTypingKeyEnabled'; Value = 0 },
         @{ Path = 'Software\Policies\Microsoft\office\16.0\common'; Name = 'sendcustomerdata'; Value = 0 },
         @{ Path = 'Software\Policies\Microsoft\office\16.0\common'; Name = 'qmenable'; Value = 0 },
-        @{ Path = 'Software\Policies\Microsoft\office\common\clienttelemetry'; Name = 'sendtelemetry'; Value = 3 }
+        @{ Path = 'Software\Policies\Microsoft\office\common\clienttelemetry'; Name = 'sendtelemetry'; Value = 3 },
+        @{ Path = 'Software\Microsoft\Windows\CurrentVersion\AppManagement\AppSettings'; Name = 'ArchiveAppsEnabled'; Value = 0 },
+        @{ Path = 'Software\Microsoft\Windows\CurrentVersion\CloudStore'; Name = 'DisableRoamingSync'; Value = 1 },
+        @{ Path = 'Software\Microsoft\Windows\CurrentVersion\PenWorkspace'; Name = 'PenWorkspaceAppSuggestionsEnabled'; Value = 0 }
     )
 }
 
@@ -508,6 +505,29 @@ if ($Stage -eq 'Shell') {
     & setx.exe DOTNET_CLI_TELEMETRY_OPTOUT 1 /M 2>$null | Out-Null
     & setx.exe POWERSHELL_TELEMETRY_OPTOUT 1 /M 2>$null | Out-Null
 
+    $creativeRoot = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Authentication\LogonUI\Creative'
+    if (Test-Path -LiteralPath $creativeRoot) {
+        Get-ChildItem -LiteralPath $creativeRoot -ErrorAction SilentlyContinue | Where-Object { $_.PSChildName -match '^S-1-5-21-[0-9-]+$' } | ForEach-Object {
+            Set-ItemProperty -LiteralPath $_.PSPath -Name 'RotatingLockScreenEnabled' -Value 0 -Type DWord -Force -ErrorAction SilentlyContinue
+        }
+    }
+
+    Get-ChildItem (Join-Path $env:SystemDrive 'Users') -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -notin @('Public', 'Default', 'Default User', 'All Users') } | ForEach-Object {
+        $wgDir = Join-Path $_.FullName 'AppData\Local\Packages\Microsoft.DesktopAppInstaller_8wekyb3d8bbwe\LocalState'
+        if (Test-Path -LiteralPath $wgDir) {
+            $wgFile = Join-Path $wgDir 'settings.json'
+            try {
+                $obj = if (Test-Path -LiteralPath $wgFile) { Get-Content -LiteralPath $wgFile -Raw | ConvertFrom-Json } else { New-Object PSObject }
+                if (-not $obj.PSObject.Properties['telemetry']) {
+                    $obj | Add-Member -NotePropertyName 'telemetry' -NotePropertyValue ([pscustomobject]@{ disable = $true }) -Force
+                } else {
+                    $obj.telemetry = [pscustomobject]@{ disable = $true }
+                }
+                Set-Content -LiteralPath $wgFile -Value ($obj | ConvertTo-Json -Depth 5) -Encoding UTF8 -Force
+            } catch { }
+        }
+    }
+
     foreach ($p in @(Get-Process -Name 'explorer' -ErrorAction SilentlyContinue)) {
         try { Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue } catch { }
     }
@@ -561,10 +581,8 @@ if ($Stage -eq 'Finalize') {
         'Active Setup Temp Folders'       = 2
         'BranchCache'                     = 2
         'Delivery Optimization Files'     = 2
-        'Device Driver Packages'          = 2
         'Downloaded Program Files'        = 2
         'Internet Cache Files'            = 2
-        'Language Pack'                   = 2
         'Offline Pages Files'             = 2
         'Old ChkDsk Files'                = 2
         'Setup Log Files'                 = 2
@@ -573,8 +591,6 @@ if ($Stage -eq 'Finalize') {
         'Temporary Setup Files'           = 2
         'Temporary Sync Files'            = 2
         'Update Cleanup'                  = 2
-        'Upgrade Discarded Files'         = 2
-        'User file versions'              = 2
         'Windows Error Reporting Files'   = 2
         'Windows Reset Log Files'         = 2
         'Windows Upgrade Log Files'       = 2
@@ -586,8 +602,6 @@ if ($Stage -eq 'Finalize') {
     }
     $cm = Start-Process -FilePath (Join-Path $env:SystemRoot 'System32\cleanmgr.exe') -ArgumentList '/sagerun:1337' -WindowStyle Hidden -PassThru -ErrorAction SilentlyContinue
     if ($cm -and (-not $cm.WaitForExit(120000))) { try { $cm.Kill() } catch { } }
-
-    try { Get-EventLog -LogName * -ErrorAction SilentlyContinue | ForEach-Object { Clear-EventLog -LogName $_.Log -ErrorAction SilentlyContinue } } catch { }
 
     try {
         if (Get-Command Set-WindowsReservedStorageState -ErrorAction SilentlyContinue) {

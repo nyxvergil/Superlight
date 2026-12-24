@@ -11,10 +11,6 @@
 - `wercplsupport` — Problem Reports and Solutions Control Panel Support
 - `TroubleshootingSvc` — Recommended Troubleshooting Service
 - `diagnosticshub.standardcollector.service` — Microsoft Diagnostics Hub
-- `Telemetry` — Intel/Telemetry service (nếu có)
-- `dps` — Diagnostic Policy Service
-- `WdiServiceHost` — Diagnostic Service Host
-- `WdiSystemHost` — Diagnostic System Host
 - `Wecsvc` — Windows Event Collector
 - `InventorySvc` — Application Experience / Inventory Service
 - `diagsvc` — Diagnostic Execution Service
@@ -22,13 +18,9 @@
 - `whesvc` — Windows Health Telemetry Service
 
 ### Theo dõi & dịch vụ nền không cần thiết
-- `PcaSvc` — Program Compatibility Assistant Service
 - `CscService` — Offline Files
 - `TrkWks` — Distributed Link Tracking Client
 - `OneSyncSvc` — Sync Host
-- `dam` — Desktop Activity Moderator
-- `bam` — Background Activity Moderator
-- `GpuEnergyDrv` — GPU Energy Driver
 - `tcpipreg` — TCP/IP Registry Compatibility
 - `fhsvc` — File History Service
 - `MapsBroker` — Downloaded Maps Manager
@@ -41,8 +33,6 @@
 - `SharedRealitySvc` — Spatial Data Service
 - `RemoteRegistry` — Remote Registry
 - `AJRouter` — AllJoyn Router Service
-- `WwanSvc` — WWAN AutoConfig (Mobile Broadband)
-- `UCPD` — User Choice Protection Driver
 - `WMPNetworkSvc` — Windows Media Player Network Sharing Service
 - `Fax` — Fax Service
 - `MessagingService` — Messaging Service
@@ -60,11 +50,11 @@
 - `Spooler` (`2`) — Print Spooler (máy in)
 - `WlanSvc` (`2`) — WLAN AutoConfig (Wi-Fi)
 - `Audiosrv` (`2`) & `AudioEndpointBuilder` (`2`) — Âm thanh Windows
-- `condrv` (`2`) — Console Driver
 - `bthserv` (`3`) & `BTAGService` (`3`) — Bluetooth
 - `WbioSrvc` (`3`) — Windows Biometric Service (vân tay/khuôn mặt)
 - `SensorService` (`3`), `SensrSvc` (`3`), `SensorDataService` (`3`) — Cảm biến thiết bị
 - `edgeupdate` (`3`) — Giữ ở chế độ Manual để Edge WebView2 hoạt động khi bỏ Edge
+- `PcaSvc`, `dps`, `WdiServiceHost`, `WdiSystemHost`, `UCPD`, `dam`, `bam`, `GpuEnergyDrv`, `WwanSvc`, `condrv` — **Không bị tắt/sửa**, giữ nguyên mặc định Windows cho Anti-Cheat, tương thích ứng dụng, pin laptop và 4G/5G/eSIM
 - `NetBT` — Không bị tắt, đảm bảo chia sẻ máy in và thư mục nội bộ LAN theo tên máy
 
 ### Windows Update & Microsoft Store (`Manual = 3`)

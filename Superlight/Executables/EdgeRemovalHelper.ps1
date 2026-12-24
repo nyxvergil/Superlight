@@ -13,6 +13,43 @@ function Test-ShouldKeepWebView2 {
     return $false
 }
 
+function Test-HasAlternativeBrowser {
+    $candidates = @(
+        "$env:ProgramFiles\Google\Chrome\Application\chrome.exe",
+        "${env:ProgramFiles(x86)}\Google\Chrome\Application\chrome.exe",
+        "$env:LOCALAPPDATA\Google\Chrome\Application\chrome.exe",
+        "$env:ProgramFiles\Mozilla Firefox\firefox.exe",
+        "${env:ProgramFiles(x86)}\Mozilla Firefox\firefox.exe",
+        "$env:ProgramFiles\BraveSoftware\Brave-Browser\Application\brave.exe",
+        "${env:ProgramFiles(x86)}\BraveSoftware\Brave-Browser\Application\brave.exe",
+        "$env:LOCALAPPDATA\BraveSoftware\Brave-Browser\Application\brave.exe",
+        "$env:LOCALAPPDATA\Programs\Opera\opera.exe",
+        "$env:LOCALAPPDATA\Programs\Opera GX\opera.exe",
+        "$env:ProgramFiles\Opera\opera.exe",
+        "$env:LOCALAPPDATA\Vivaldi\Application\vivaldi.exe",
+        "$env:ProgramFiles\Vivaldi\Application\vivaldi.exe",
+        "$env:ProgramFiles\LibreWolf\librewolf.exe",
+        "$env:ProgramFiles\Waterfox\waterfox.exe",
+        "$env:ProgramFiles\Zen Browser\zen.exe"
+    )
+    foreach ($p in $candidates) {
+        if ($p -and (Test-Path -LiteralPath $p -PathType Leaf)) { return $true }
+    }
+    foreach ($root in @(
+        'HKLM:\SOFTWARE\Clients\StartMenuInternet',
+        'HKLM:\SOFTWARE\WOW6432Node\Clients\StartMenuInternet',
+        'HKCU:\SOFTWARE\Clients\StartMenuInternet'
+    )) {
+        if (Test-Path -LiteralPath $root) {
+            $other = Get-ChildItem -LiteralPath $root -ErrorAction Ignore | Where-Object {
+                $_.PSChildName -notmatch '^(Microsoft Edge|IEXPLORE\.EXE)$'
+            } | Select-Object -First 1
+            if ($null -ne $other) { return $true }
+        }
+    }
+    return $false
+}
+
 function Get-EdgeWin32UninstallArgs {
     param(
         [string]$ExistingArgs
@@ -197,6 +234,10 @@ if ($LoadHelpersOnly) { return }
 $ErrorActionPreference = 'SilentlyContinue'
 $browserGuid = '{56EB18F8-B008-4CBD-B6D2-8C97FE7E9062}'
 if (Test-ShouldKeepWebView2 -AppGuidOrName $browserGuid) { exit 0 }
+if (-not (Test-HasAlternativeBrowser)) {
+    Write-Warning 'No alternative browser detected; skipping Microsoft Edge removal.'
+    exit 0
+}
 
 foreach ($svc in @('edgeupdate', 'edgeupdatem')) { & sc.exe stop $svc 2>$null | Out-Null }
 foreach ($proc in @('msedge', 'MicrosoftEdgeUpdate')) { Stop-Process -Name $proc -Force -ErrorAction Ignore }
@@ -287,9 +328,9 @@ foreach ($lnk in @("$env:ProgramData\Microsoft\Windows\Start Menu\Programs\Micro
     if ($lnk -and (Test-Path -LiteralPath $lnk)) { Remove-Item -LiteralPath $lnk -Force -ErrorAction Ignore }
 }
 
-Get-ChildItem (Join-Path $env:SystemDrive 'Users\*\AppData\Roaming\Microsoft\Internet Explorer\Quick Launch\User Pinned\TaskBar') -Filter '*Edge*' -ErrorAction Ignore | Where-Object { $_.Extension -eq '.lnk' } | Remove-Item -Force -ErrorAction Ignore
-Get-ChildItem (Join-Path $env:SystemDrive 'Users\*\Desktop') -Filter '*Edge*' -ErrorAction Ignore | Where-Object { $_.Extension -eq '.lnk' } | Remove-Item -Force -ErrorAction Ignore
-Get-ChildItem (Join-Path $env:SystemDrive 'Users\Default\Desktop') -Filter '*Edge*' -ErrorAction Ignore | Where-Object { $_.Extension -eq '.lnk' } | Remove-Item -Force -ErrorAction Ignore
+Get-ChildItem (Join-Path $env:SystemDrive 'Users\*\AppData\Roaming\Microsoft\Internet Explorer\Quick Launch\User Pinned\TaskBar') -Filter 'Microsoft Edge*.lnk' -ErrorAction Ignore | Where-Object { $_.Name -match '^Microsoft Edge(\s.*)?\.lnk$' } | Remove-Item -Force -ErrorAction Ignore
+Get-ChildItem (Join-Path $env:SystemDrive 'Users\*\Desktop') -Filter 'Microsoft Edge*.lnk' -ErrorAction Ignore | Where-Object { $_.Name -match '^Microsoft Edge(\s.*)?\.lnk$' } | Remove-Item -Force -ErrorAction Ignore
+Get-ChildItem (Join-Path $env:SystemDrive 'Users\Default\Desktop') -Filter 'Microsoft Edge*.lnk' -ErrorAction Ignore | Where-Object { $_.Name -match '^Microsoft Edge(\s.*)?\.lnk$' } | Remove-Item -Force -ErrorAction Ignore
 
 Remove-EdgeRunStartupValues
 

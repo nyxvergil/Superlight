@@ -2,6 +2,13 @@
 title: 'Removing Bloatware Applications'
 privilege: TrustedInstaller
 actions:
+  - !writeStatus: {status: 'Creating system restore point'}
+  - !powerShell:
+    command: 'Enable-ComputerRestore -Drive "$env:SystemDrive\" -ErrorAction SilentlyContinue; Checkpoint-Computer -Description "Superlight Pre-Deploy" -RestorePointType "MODIFY_SETTINGS" -ErrorAction SilentlyContinue'
+    wait: true
+    runas: currentUserElevated
+    errorAction: ignore
+    weight: 10
   - !writeStatus: {status: 'Removing bloatware applications'}
   - !taskKill: {name: 'MicrosoftEdgeUpdate', option: '!keep-edge', errorAction: ignore}
   - !taskKill: {name: 'msedge', option: '!keep-edge', errorAction: ignore}
@@ -26,7 +33,11 @@ actions:
   - !appx: {name: '*Asphalt8*', operation: remove, errorAction: ignore}
   - !appx: {name: '*AssignedAccessLockApp*', operation: remove, errorAction: ignore}
   - !appx: {name: '*AutodeskSketchBook*', operation: remove, errorAction: ignore}
-  - !appx: {name: '*Bing*', operation: remove, errorAction: ignore}
+  - !appx: {name: 'Microsoft.BingNews*', operation: remove, errorAction: ignore}
+  - !appx: {name: 'Microsoft.BingWeather*', operation: remove, errorAction: ignore}
+  - !appx: {name: 'Microsoft.BingFinance*', operation: remove, errorAction: ignore}
+  - !appx: {name: 'Microsoft.BingSports*', operation: remove, errorAction: ignore}
+  - !appx: {name: 'Microsoft.BingSearch*', operation: remove, errorAction: ignore}
   - !appx: {name: '*CaesarsSlots*', operation: remove, errorAction: ignore}
   - !appx: {name: '*CamoStudio*', operation: remove, errorAction: ignore}
   - !appx: {name: '*Clipchamp*', operation: remove, errorAction: ignore}
@@ -38,7 +49,6 @@ actions:
   - !appx: {name: '*DesktopStickerEditor*', operation: remove, errorAction: ignore}
   - !appx: {name: '*DevHome*', operation: remove, errorAction: ignore}
   - !appx: {name: '*Disney*', operation: remove, errorAction: ignore}
-  - !appx: {name: '*Dolby*', operation: remove, errorAction: ignore}
   - !appx: {name: '*DrawboardPDF*', operation: remove, errorAction: ignore}
   - !appx: {name: '*Duolingo*', operation: remove, errorAction: ignore}
   - !appx: {name: '*EclipseManager*', operation: remove, errorAction: ignore}
@@ -88,7 +98,6 @@ actions:
   - !appx: {name: '*WebExperience*', operation: remove, errorAction: ignore}
   - !appx: {name: '*WhatsApp*', operation: remove, errorAction: ignore}
   - !appx: {name: '*WidgetsPlatformRuntime*', operation: remove, errorAction: ignore}
-  - !appx: {name: '*WindowsBackup*', operation: remove, errorAction: ignore}
   - !appx: {name: '*windowscommunicationsapps*', operation: remove, errorAction: ignore}
   - !appx: {name: '*WindowsMaps*', operation: remove, errorAction: ignore}
   - !appx: {name: '*WindowsPhone*', operation: remove, errorAction: ignore}
@@ -106,7 +115,6 @@ actions:
   - !appx: {name: 'Microsoft.MicrosoftJournal*', operation: remove, errorAction: ignore}
   - !appx: {name: 'Microsoft.MicrosoftOfficeHub*', operation: remove, errorAction: ignore}
   - !appx: {name: 'Microsoft.MicrosoftPowerBIForWindows*', operation: remove, errorAction: ignore}
-  - !appx: {name: 'Microsoft.MicrosoftStickyNotes*', operation: remove, errorAction: ignore}
   - !appx: {name: 'Microsoft.MicrosoftTeamsforSurfaceHub*', operation: remove, errorAction: ignore}
   - !appx: {name: 'Microsoft.NetworkSpeedTest*', operation: remove, errorAction: ignore}
   - !appx: {name: 'Microsoft.Office.Excel*', operation: remove, errorAction: ignore}
@@ -126,34 +134,28 @@ actions:
   - !appx: {name: 'AD2F1837.HPAIExperienceCenter*', operation: remove, errorAction: ignore}
   - !appx: {name: 'AD2F1837.HPConnectedMusic*', operation: remove, errorAction: ignore}
   - !appx: {name: 'AD2F1837.HPConnectedPhoto*', operation: remove, errorAction: ignore}
-  - !appx: {name: 'AD2F1837.HPDesktopSupportUtilities*', operation: remove, errorAction: ignore}
   - !appx: {name: 'AD2F1837.HPEasyClean*', operation: remove, errorAction: ignore}
   - !appx: {name: 'AD2F1837.HPFileViewer*', operation: remove, errorAction: ignore}
   - !appx: {name: 'AD2F1837.HPJumpStarts*', operation: remove, errorAction: ignore}
-  - !appx: {name: 'AD2F1837.HPPCHardwareDiagnostics*', operation: remove, errorAction: ignore}
-  - !appx: {name: 'AD2F1837.HPPowerManager*', operation: remove, errorAction: ignore}
   - !appx: {name: 'AD2F1837.HPPrivacySettings*', operation: remove, errorAction: ignore}
   - !appx: {name: 'AD2F1837.HPQuickDrop*', operation: remove, errorAction: ignore}
-  - !appx: {name: 'AD2F1837.HPQuickTouch*', operation: remove, errorAction: ignore}
   - !appx: {name: 'AD2F1837.HPRegistration*', operation: remove, errorAction: ignore}
-  - !appx: {name: 'AD2F1837.HPSupportAssistant*', operation: remove, errorAction: ignore}
   - !appx: {name: 'AD2F1837.HPSureShieldAI*', operation: remove, errorAction: ignore}
   - !appx: {name: 'AD2F1837.HPSystemInformation*', operation: remove, errorAction: ignore}
   - !appx: {name: 'AD2F1837.HPWelcome*', operation: remove, errorAction: ignore}
   - !appx: {name: 'AD2F1837.HPWorkWell*', operation: remove, errorAction: ignore}
-  - !appx: {name: 'AD2F1837.myHP*', operation: remove, errorAction: ignore}
   - !appx: {name: 'Amazon.com.Amazon*', operation: remove, errorAction: ignore}
   - !appx: {name: 'AmazonVideo.PrimeVideo*', operation: remove, errorAction: ignore}
   - !appx: {name: 'BookingApp*', operation: remove, errorAction: ignore}
   - !appx: {name: 'DellInc.DellDigitalDelivery*', operation: remove, errorAction: ignore}
   - !appx: {name: 'DellInc.DellMobileConnect*', operation: remove, errorAction: ignore}
-  - !appx: {name: 'DellInc.DellSupportAssist*', operation: remove, errorAction: ignore}
-  - !appx: {name: 'E046963F.LenovoCompanion*', operation: remove, errorAction: ignore}
+  - !appx: {name: '*McAfee*', operation: remove, errorAction: ignore}
+  - !appx: {name: '*WildTangent*', operation: remove, errorAction: ignore}
+  - !appx: {name: 'E046963F.LenovoWelcome*', operation: remove, errorAction: ignore}
   - !appx: {name: 'HULULLC.HULUPLUS*', operation: remove, errorAction: ignore}
   - !appx: {name: 'king.com.BubbleWitch3Saga*', operation: remove, errorAction: ignore}
   - !appx: {name: 'king.com.CandyCrush*', operation: remove, errorAction: ignore}
   - !appx: {name: 'king.com.FarmHeroesSaga*', operation: remove, errorAction: ignore}
-  - !appx: {name: 'LenovoCompanyLimited.LenovoVantageService*', operation: remove, errorAction: ignore}
   - !appx: {name: 'Microsoft.M365Companions*', operation: remove, errorAction: ignore}
   - !appx: {name: 'MicrosoftCorporationII.MailforSurfaceHub*', operation: remove, errorAction: ignore}
   - !appx: {name: 'MicrosoftCorporationII.MicrosoftFamily*', operation: remove, errorAction: ignore}
@@ -202,7 +204,6 @@ actions:
   - !registryKey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\Microsoft.GetHelp_8wekyb3d8bbwe', operation: add, errorAction: ignore}
   - !registryKey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\Microsoft.Getstarted_8wekyb3d8bbwe', operation: add, errorAction: ignore}
   - !registryKey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\Microsoft.MicrosoftSolitaireCollection_8wekyb3d8bbwe', operation: add, errorAction: ignore}
-  - !registryKey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\Microsoft.MicrosoftStickyNotes_8wekyb3d8bbwe', operation: add, errorAction: ignore}
   - !registryKey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\Microsoft.People_8wekyb3d8bbwe', operation: add, errorAction: ignore}
   - !registryKey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\Microsoft.PowerAutomateDesktop_8wekyb3d8bbwe', operation: add, errorAction: ignore}
   - !registryKey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\Microsoft.Todos_8wekyb3d8bbwe', operation: add, errorAction: ignore}
@@ -243,5 +244,3 @@ actions:
   - !registryValue: {path: 'HKLM\SOFTWARE\Microsoft\WindowsUpdate\Orchestrator\UScheduler_Oobe', value: 'BlockedOobeUpdaters', type: REG_SZ, data: '["MS_Outlook"]', errorAction: ignore}
   - !appx: {operation: clearCache, name: '*MicrosoftWindows.Client.CBS*', errorAction: ignore}
   - !appx: {operation: clearCache, name: '*Microsoft.Windows.Search*', errorAction: ignore}
-  - !appx: {operation: clearCache, name: '*Microsoft.Windows.SecHealthUI*', errorAction: ignore}
-  - !appx: {operation: clearCache, errorAction: ignore}

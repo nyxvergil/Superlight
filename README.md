@@ -33,7 +33,7 @@ Superlight tinh gọn trực tiếp trên bản Windows bạn đang dùng — kh
 3. Mở AME Beta, kéo tệp `Superlight.apbx` vào chương trình, chọn các tùy chọn phù hợp rồi khởi động lại máy khi hoàn tất.
 
 > [!Important]
-> Các thay đổi được áp dụng trực tiếp vào hệ thống. Nếu muốn quay lại trạng thái mặc định hoàn toàn của Windows, bạn cần cài đặt lại Windows.
+> Superlight tạo điểm khôi phục hệ thống (`Superlight Pre-Deploy`) trước khi áp dụng thay đổi. Để quay lại trạng thái trước khi chạy, nhấn `Win + R` → nhập `rstrui.exe` (yêu cầu System Protection đang bật trên ổ cài Windows).
 
 ### Phiên bản hỗ trợ
 
@@ -47,9 +47,9 @@ Hoạt động trên cả **Windows Home** và **Windows Pro**:
 | Tùy chọn | Mặc định | Ý nghĩa |
 | :--- | :---: | :--- |
 | **Menu chuột phải cổ điển** | Bật | Dùng menu chuột phải đầy đủ kiểu Windows 10 trên Windows 11 |
-| **Giữ Microsoft Edge** | Bật | Giữ nguyên trình duyệt Edge; tắt nếu bạn dùng trình duyệt khác |
+| **Giữ Microsoft Edge** | Bật | Giữ nguyên trình duyệt Edge; tắt nếu bạn dùng trình duyệt khác *(tự động bỏ qua gỡ nếu không phát hiện trình duyệt thay thế, và luôn giữ Edge WebView2)* |
 | **Tắt Copilot, Recall & Windows AI** | Bật | Tắt các tính năng AI gợi ý, chụp màn hình Recall và AI trong Notepad |
-| **Giữ Microsoft OneDrive** | Tắt | Gỡ OneDrive nếu bạn không đồng bộ đám mây *(tự động giữ lại nếu phát hiện dữ liệu chỉ lưu online)* |
+| **Giữ Microsoft OneDrive** | Tắt | Gỡ OneDrive nếu bạn không đồng bộ đám mây *(tự động giữ lại nếu có file chỉ lưu online hoặc sao chép dữ liệu cục bộ bị lỗi/timeout)* |
 | **Giữ Xbox & Gaming Services** | Bật | Giữ trọn vẹn dịch vụ Xbox, Game Bar và PC Game Pass |
 
 ---
@@ -67,4 +67,6 @@ Hoạt động trên cả **Windows Home** và **Windows Pro**:
 Phát hành theo [GNU Affero General Public License v3.0](LICENSE). Ngoại trừ phần mã nguồn thuộc phạm vi **AGPLv3**, tên gọi và bộ nhận diện **Superlight** được giữ quyền cho các bản phát hành chính thức.
 
 > [!NOTE]
+> Superlight thêm mục **Take Ownership** (`takeown` + `icacls`) vào menu chuột phải cho file, `.dll` và thư mục không phải thư mục gốc hệ thống (không ghi đè `exefile\shell\runas`). Không dùng thao tác này lên thư mục con hệ thống như `C:\Windows\System32\drivers`.
+>
 > Việc sử dụng playbook hoàn toàn là quyết định của bạn. Nếu bạn chọn sử dụng, chúng tôi vẫn luôn sẵn sàng hỗ trợ trong khả năng có thể.

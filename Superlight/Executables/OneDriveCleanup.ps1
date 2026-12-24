@@ -32,7 +32,7 @@ if ($LoadHelpersOnly) { return }
 
 $ErrorActionPreference = 'SilentlyContinue'
 
-$logDir = 'C:\ProgramData\SuperStrike\Logs'
+$logDir = 'C:\ProgramData\Superlight\Logs'
 if (-not (Test-Path -LiteralPath $logDir)) { New-Item -Path $logDir -ItemType Directory -Force -ErrorAction SilentlyContinue | Out-Null }
 $logFile = Join-Path $logDir 'OneDriveRescue.log'
 function Write-OdLog([string]$Message) {
@@ -98,17 +98,34 @@ foreach ($prof in $profileSids) {
 $odPlan = Resolve-OneDriveMultiUserPlan -ProfileScans $profileScans.ToArray()
 if ($odPlan.SkipOneDriveRemoval) { exit 0 }
 
+$copyFailed = $false
 foreach ($item in $odPlan.MoveItems) {
-    $src = $item.Source; $dst = $item.Dest; $itemSid = $item.Sid
+    $src = $item.Source; $dst = $item.Dest
     if ((Test-Path -LiteralPath $src) -and ($src -ne $dst)) {
         if (-not (Test-Path -LiteralPath $dst)) { New-Item -Path $dst -ItemType Directory -Force -ErrorAction SilentlyContinue | Out-Null }
         $psi = New-Object System.Diagnostics.ProcessStartInfo
-        $psi.FileName = 'robocopy.exe'; $psi.Arguments = "`"$src`" `"$dst`" /E /MOVE /COPY:DAT /XJ /R:1 /W:1"
+        $psi.FileName = 'robocopy.exe'; $psi.Arguments = "`"$src`" `"$dst`" /E /COPY:DAT /XJ /R:1 /W:1"
         $psi.WindowStyle = [System.Diagnostics.ProcessWindowStyle]::Hidden; $psi.CreateNoWindow = $true; $psi.UseShellExecute = $false
         $proc = [System.Diagnostics.Process]::Start($psi)
-        if (-not $proc.WaitForExit(60000)) { try { $proc.Kill() } catch { } }
-        Write-OdLog "Moved local Known Folder $src -> $dst (exit=$($proc.ExitCode))"
+        $finished = $proc.WaitForExit(300000)
+        if (-not $finished -or -not $proc.HasExited) {
+            try { $proc.Kill() } catch { }
+            Write-OdLog "TIMEOUT copying $src -> $dst. Aborting OneDrive removal to prevent data loss."
+            $copyFailed = $true
+            break
+        }
+        if ($proc.ExitCode -gt 7) {
+            Write-OdLog "FAILED copying $src -> $dst (exit=$($proc.ExitCode)). Aborting OneDrive removal to prevent data loss."
+            $copyFailed = $true
+            break
+        }
+        Write-OdLog "Copied local Known Folder $src -> $dst (exit=$($proc.ExitCode))"
     }
+}
+if ($copyFailed) { exit 1 }
+
+foreach ($item in $odPlan.MoveItems) {
+    $dst = $item.Dest; $itemSid = $item.Sid
     if (Test-Path -LiteralPath $item.UsfPath) {
         [Microsoft.Win32.Registry]::SetValue("HKEY_USERS\$itemSid\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders", $item.Entry.Name, $dst, [Microsoft.Win32.RegistryValueKind]::ExpandString)
         if ($item.Entry.Guid) { [Microsoft.Win32.Registry]::SetValue("HKEY_USERS\$itemSid\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders", $item.Entry.Guid, $dst, [Microsoft.Win32.RegistryValueKind]::ExpandString) }
@@ -272,7 +289,7 @@ $defDir = [Environment]::ExpandEnvironmentVariables((Get-ItemProperty -LiteralPa
 if ($defDir) {
     $hive = Join-Path $defDir 'NTUSER.DAT'
     if (Test-Path -LiteralPath $hive) {
-        $mount = 'HKU\SuperStrike_ODDefault'
+        $mount = 'HKU\Superlight_ODDefault'
         $null = reg.exe load $mount $hive 2>&1
         if ($LASTEXITCODE -eq 0) {
             try {

@@ -3,7 +3,7 @@ title: 'Configuring Clean User Interface'
 privilege: TrustedInstaller
 actions:
   - !writeStatus: {status: 'Configuring clean user interface'}
-  - !registryValue: {path: 'HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32', value: '', type: REG_SZ, data: '', option: 'classic-context-menu', errorAction: ignore}
+  - !registryValue: {path: 'HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32', value: '', type: REG_SZ, data: '', option: 'classic-context-menu', builds: [ '>=22000' ], errorAction: ignore}
   - !registryKey: {path: 'HKCR\*\shell\runas', operation: add, errorAction: ignore}
   - !registryValue: {path: 'HKCR\*\shell\runas', value: '', type: REG_SZ, data: 'Take Ownership', errorAction: ignore}
   - !registryValue: {path: 'HKCR\*\shell\runas', value: 'HasLUAShield', type: REG_SZ, data: '', errorAction: ignore}
@@ -26,10 +26,6 @@ actions:
   - !registryValue: {path: 'HKCR\dllfile\shell\runas', value: 'Position', type: REG_SZ, data: 'middle', errorAction: ignore}
   - !registryValue: {path: 'HKCR\dllfile\shell\runas\command', value: '', type: REG_SZ, data: 'cmd.exe /c takeown /f "%1" && icacls "%1" /grant *S-1-3-4:F /c /l', errorAction: ignore}
   - !registryValue: {path: 'HKCR\dllfile\shell\runas\command', value: 'IsolatedCommand', type: REG_SZ, data: 'cmd.exe /c takeown /f "%1" && icacls "%1" /grant *S-1-3-4:F /c /l', errorAction: ignore}
-  - !registryKey: {path: 'HKCR\exefile\shell\runas', operation: add, errorAction: ignore}
-  - !registryValue: {path: 'HKCR\exefile\shell\runas', value: 'HasLUAShield', type: REG_SZ, data: '', errorAction: ignore}
-  - !registryValue: {path: 'HKCR\exefile\shell\runas\command', value: '', type: REG_SZ, data: '"%1" %*', errorAction: ignore}
-  - !registryValue: {path: 'HKCR\exefile\shell\runas\command', value: 'IsolatedCommand', type: REG_SZ, data: '"%1" %*', errorAction: ignore}
   - !registryValue: {path: 'HKCR\.bat\ShellNew', value: 'ItemName', type: REG_EXPAND_SZ, data: '%windir%\System32\acppage.dll,-6002', errorAction: ignore}
   - !registryValue: {path: 'HKCR\.bat\ShellNew', value: 'NullFile', type: REG_SZ, data: '', errorAction: ignore}
   - !registryValue: {path: 'HKCR\.ps1', value: '', type: REG_SZ, data: 'Microsoft.PowerShellScript.1', errorAction: ignore}
@@ -61,29 +57,6 @@ actions:
   - !registryKey: {path: 'HKCR\SystemFileAssociations\.png\Shell\3D Edit', operation: delete, errorAction: ignore}
   - !registryKey: {path: 'HKCR\SystemFileAssociations\.tif\Shell\3D Edit', operation: delete, errorAction: ignore}
   - !registryKey: {path: 'HKCR\SystemFileAssociations\.tiff\Shell\3D Edit', operation: delete, errorAction: ignore}
-  - !registryValue: {path: 'HKCR\SystemFileAssociations\image\shell\print', value: 'ProgrammaticAccessOnly', type: REG_SZ, data: '', errorAction: ignore}
-  - !registryValue: {path: 'HKCR\batfile\shell\print', value: 'ProgrammaticAccessOnly', type: REG_SZ, data: '', errorAction: ignore}
-  - !registryValue: {path: 'HKCR\cmdfile\shell\print', value: 'ProgrammaticAccessOnly', type: REG_SZ, data: '', errorAction: ignore}
-  - !registryValue: {path: 'HKCR\docxfile\shell\print', value: 'ProgrammaticAccessOnly', type: REG_SZ, data: '', errorAction: ignore}
-  - !registryValue: {path: 'HKCR\fonfile\shell\print', value: 'ProgrammaticAccessOnly', type: REG_SZ, data: '', errorAction: ignore}
-  - !registryValue: {path: 'HKCR\htmlfile\shell\print', value: 'ProgrammaticAccessOnly', type: REG_SZ, data: '', errorAction: ignore}
-  - !registryValue: {path: 'HKCR\inffile\shell\print', value: 'ProgrammaticAccessOnly', type: REG_SZ, data: '', errorAction: ignore}
-  - !registryValue: {path: 'HKCR\inifile\shell\print', value: 'ProgrammaticAccessOnly', type: REG_SZ, data: '', errorAction: ignore}
-  - !registryValue: {path: 'HKCR\JSEFile\shell\print', value: 'ProgrammaticAccessOnly', type: REG_SZ, data: '', errorAction: ignore}
-  - !registryValue: {path: 'HKCR\otffile\shell\print', value: 'ProgrammaticAccessOnly', type: REG_SZ, data: '', errorAction: ignore}
-  - !registryValue: {path: 'HKCR\pfmfile\shell\print', value: 'ProgrammaticAccessOnly', type: REG_SZ, data: '', errorAction: ignore}
-  - !registryValue: {path: 'HKCR\regfile\shell\print', value: 'ProgrammaticAccessOnly', type: REG_SZ, data: '', errorAction: ignore}
-  - !registryValue: {path: 'HKCR\rtffile\shell\print', value: 'ProgrammaticAccessOnly', type: REG_SZ, data: '', errorAction: ignore}
-  - !registryValue: {path: 'HKCR\ttcfile\shell\print', value: 'ProgrammaticAccessOnly', type: REG_SZ, data: '', errorAction: ignore}
-  - !registryValue: {path: 'HKCR\ttffile\shell\print', value: 'ProgrammaticAccessOnly', type: REG_SZ, data: '', errorAction: ignore}
-  - !registryValue: {path: 'HKCR\txtfile\shell\print', value: 'ProgrammaticAccessOnly', type: REG_SZ, data: '', errorAction: ignore}
-  - !registryValue: {path: 'HKCR\VBEFile\shell\print', value: 'ProgrammaticAccessOnly', type: REG_SZ, data: '', errorAction: ignore}
-  - !registryValue: {path: 'HKCR\VBSFile\shell\print', value: 'ProgrammaticAccessOnly', type: REG_SZ, data: '', errorAction: ignore}
-  - !registryValue: {path: 'HKCR\WSFFile\shell\print', value: 'ProgrammaticAccessOnly', type: REG_SZ, data: '', errorAction: ignore}
-  - !registryValue: {path: 'HKCR\AppX4ztfk9wxr86nxmzzq47px0nh0e58b8fw\Shell\Print', value: 'LegacyDisable', type: REG_SZ, data: '', builds: [ '>=22000' ], errorAction: ignore}
-  - !registryValue: {path: 'HKCR\AppX4ztfk9wxr86nxmzzq47px0nh0e58b8fw\Shell\Print', value: 'ProgrammaticAccessOnly', type: REG_SZ, data: '', builds: [ '>=22000' ], errorAction: ignore}
-  - !registryValue: {path: 'HKCR\AppX4ztfk9wxr86nxmzzq47px0nh0e58b8fw\Shell\PrintTo', value: 'LegacyDisable', type: REG_SZ, data: '', builds: [ '>=22000' ], errorAction: ignore}
-  - !registryValue: {path: 'HKCR\AppX4ztfk9wxr86nxmzzq47px0nh0e58b8fw\Shell\PrintTo', value: 'ProgrammaticAccessOnly', type: REG_SZ, data: '', builds: [ '>=22000' ], errorAction: ignore}
   - !registryKey: {path: 'HKCR\AllFilesystemObjects\shellex\PropertySheetHandlers\{596AB062-B4D2-4215-9F74-E9109B0A8153}', operation: delete, errorAction: ignore}
   - !registryKey: {path: 'HKCR\CLSID\{450D8FBA-AD25-11D0-98A8-0800361B1103}\shellex\PropertySheetHandlers\{596AB062-B4D2-4215-9F74-E9109B0A8153}', operation: delete, errorAction: ignore}
   - !registryKey: {path: 'HKCR\Directory\shellex\PropertySheetHandlers\{596AB062-B4D2-4215-9F74-E9109B0A8153}', operation: delete, errorAction: ignore}
@@ -167,9 +140,6 @@ actions:
   - !registryValue: {path: 'HKCU\Software\Classes\.tiff\OpenWithProgids', value: 'PhotoViewer.FileAssoc.Tiff', type: REG_SZ, data: '', errorAction: ignore}
   - !registryValue: {path: 'HKCU\Software\Classes\.wdp\OpenWithProgids', value: 'PhotoViewer.FileAssoc.Tiff', type: REG_SZ, data: '', errorAction: ignore}
   - !registryValue: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System', value: 'EnableLinkedConnections', type: REG_DWORD, data: '1', errorAction: ignore}
-  - !registryValue: {path: 'HKLM\SYSTEM\CurrentControlSet\Control\TimeZoneInformation', value: 'RealTimeIsUniversal', type: REG_DWORD, data: '1', errorAction: ignore}
-  - !registryValue: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Sudo', value: 'Enabled', type: REG_DWORD, data: '3', errorAction: ignore}
-  - !registryValue: {path: 'HKLM\SOFTWARE\Microsoft\PowerShell\1\ShellIds\Microsoft.PowerShell', value: 'ExecutionPolicy', type: REG_SZ, data: 'Unrestricted', errorAction: ignore}
   - !registryValue: {path: 'HKLM\SOFTWARE\Policies\Microsoft\Windows\Appx', value: 'AllowAutomaticAppArchiving', type: REG_DWORD, data: '0', errorAction: ignore}
   - !registryValue: {path: 'HKU\.DEFAULT\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced', value: 'Start_IrisRecommendations', type: REG_DWORD, data: '0', errorAction: ignore}
   - !registryValue: {path: 'HKU\.DEFAULT\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced', value: 'Start_AccountNotifications', type: REG_DWORD, data: '0', errorAction: ignore}
@@ -179,7 +149,7 @@ actions:
   - !registryValue: {path: 'HKLM\SOFTWARE\Policies\Microsoft\Windows\Explorer', value: 'HideRecommendedPersonalizedSites', type: REG_DWORD, data: '1', errorAction: ignore}
   - !registryValue: {path: 'HKU\.DEFAULT\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer', value: 'NoResolveSearch', type: REG_DWORD, data: '1', errorAction: ignore}
   - !registryValue: {path: 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer', value: 'NoResolveTrack', type: REG_DWORD, data: '1', errorAction: ignore}
-  - !registryValue: {path: 'HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\Start', value: 'ConfigureStartPins', type: REG_SZ, data: '{"pinnedList":[{"packagedAppId":"windows.immersivecontrolpanel_cw5n1h2txyewy!microsoft.windows.immersivecontrolpanel"},{"packagedAppId":"Microsoft.WindowsTerminal_8wekyb3d8bbwe!App"},{"desktopAppLink":"%APPDATA%\\Microsoft\\Windows\\Start Menu\\Programs\\File Explorer.lnk"},{"packagedAppId":"Microsoft.WindowsStore_8wekyb3d8bbwe!App"},{"packagedAppId":"Microsoft.WindowsCalculator_8wekyb3d8bbwe!App"},{"packagedAppId":"Microsoft.WindowsNotepad_8wekyb3d8bbwe!App"},{"packagedAppId":"Microsoft.Paint_8wekyb3d8bbwe!App"},{"packagedAppId":"Microsoft.SecHealthUI_8wekyb3d8bbwe!SecHealthUI"}]}', errorAction: ignore}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\Start', value: 'ConfigureStartPins', type: REG_SZ, data: '{"pinnedList":[{"packagedAppId":"windows.immersivecontrolpanel_cw5n1h2txyewy!microsoft.windows.immersivecontrolpanel"},{"packagedAppId":"Microsoft.WindowsTerminal_8wekyb3d8bbwe!App"},{"desktopAppLink":"%APPDATA%\\Microsoft\\Windows\\Start Menu\\Programs\\File Explorer.lnk"},{"packagedAppId":"Microsoft.WindowsStore_8wekyb3d8bbwe!App"},{"packagedAppId":"Microsoft.WindowsCalculator_8wekyb3d8bbwe!App"},{"packagedAppId":"Microsoft.WindowsNotepad_8wekyb3d8bbwe!App"},{"packagedAppId":"Microsoft.Paint_8wekyb3d8bbwe!App"},{"packagedAppId":"Microsoft.SecHealthUI_8wekyb3d8bbwe!SecHealthUI"}]}', builds: [ '>=22000' ], errorAction: ignore}
   - !registryValue: {path: 'HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\Start', value: 'AllowPinnedFolderDocuments', type: REG_DWORD, data: '0', errorAction: ignore}
   - !registryValue: {path: 'HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\Start', value: 'AllowPinnedFolderDocuments_ProviderSet', type: REG_DWORD, data: '0', errorAction: ignore}
   - !registryValue: {path: 'HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\Start', value: 'AllowPinnedFolderDownloads', type: REG_DWORD, data: '0', errorAction: ignore}
@@ -221,7 +191,7 @@ actions:
   - !registryValue: {path: 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced', value: 'DisablePreviewDesktop', type: REG_DWORD, data: '1', errorAction: ignore}
   - !registryValue: {path: 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced', value: 'MultiTaskingAltTabFilter', type: REG_DWORD, data: '3', errorAction: ignore}
   - !registryValue: {path: 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced', value: 'DontUsePowerShellOnWinX', type: REG_DWORD, data: '1', errorAction: ignore}
-  - !registryValue: {path: 'HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced', value: 'TaskbarAl', type: REG_DWORD, data: '0', errorAction: ignore}
+  - !registryValue: {path: 'HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced', value: 'TaskbarAl', type: REG_DWORD, data: '0', builds: [ '>=22000' ], errorAction: ignore}
   - !registryValue: {path: 'HKCU\Software\Microsoft\Windows\CurrentVersion\ImmersiveShell', value: 'SignInMode', type: REG_DWORD, data: '1', errorAction: ignore}
   - !registryValue: {path: 'HKCU\Software\Microsoft\Windows\CurrentVersion\ImmersiveShell', value: 'TabletMode', type: REG_DWORD, data: '0', errorAction: ignore}
   - !registryValue: {path: 'HKCU\Software\Microsoft\Windows\CurrentVersion\ImmersiveShell', value: 'ConvertibleSlateModePromptPreference', type: REG_DWORD, data: '2', errorAction: ignore}
@@ -239,8 +209,8 @@ actions:
   - !registryValue: {path: 'HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\Context\CloudExperienceHostIntent\Wireless', value: 'ScoobeCheckCompleted', type: REG_DWORD, data: '1', errorAction: ignore}
   - !registryValue: {path: 'HKU\.DEFAULT\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\Context\CloudExperienceHostIntent\Wireless', value: 'ScoobeCheckCompleted', type: REG_DWORD, data: '1', errorAction: ignore}
   - !registryValue: {path: 'HKLM\SOFTWARE\Microsoft\WindowsUpdate\UX\Settings', value: 'TrayIconVisibility', type: REG_DWORD, data: '0', errorAction: ignore}
-  - !registryValue: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer', value: 'SettingsPageVisibility', type: REG_SZ, data: 'hide:recovery;maps;maps-downloadmaps;privacy;privacy-speechtyping;privacy-speech;privacy-feedback;privacy-activityhistory;search-permissions;privacy-general;sync;mobile-devices;mobile-devices-addphone;workplace;backup', builds: [ '<22000' ], errorAction: ignore}
-  - !registryValue: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer', value: 'SettingsPageVisibility', type: REG_SZ, data: 'hide:recovery;maps;maps-downloadmaps;privacy;privacy-feedback;privacy-activityhistory;search-permissions;privacy-general;sync;mobile-devices;mobile-devices-addphone;workplace;family-group;deviceusage;home', builds: [ '>=22000' ], errorAction: ignore}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer', value: 'SettingsPageVisibility', type: REG_SZ, data: 'hide:maps;maps-downloadmaps;windowsinsider;privacy-speechtyping;privacy-speech;privacy-feedback;privacy-activityhistory;search-permissions;privacy-general;sync;mobile-devices;mobile-devices-addphone;workplace;backup', builds: [ '<22000' ], errorAction: ignore}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer', value: 'SettingsPageVisibility', type: REG_SZ, data: 'hide:maps;maps-downloadmaps;windowsinsider;privacy-feedback;privacy-activityhistory;search-permissions;privacy-general;sync;mobile-devices;mobile-devices-addphone;workplace;family-group;deviceusage;home', builds: [ '>=22000' ], errorAction: ignore}
   - !registryValue: {path: 'HKCR\CLSID\{D15ED2E1-C75B-443c-BD7C-FC03B2F08C17}', value: '', type: REG_SZ, data: 'All Tasks', errorAction: ignore}
   - !registryValue: {path: 'HKCR\CLSID\{D15ED2E1-C75B-443c-BD7C-FC03B2F08C17}', value: 'InfoTip', type: REG_SZ, data: 'View list of all Control Panel tasks', errorAction: ignore}
   - !registryValue: {path: 'HKCR\CLSID\{D15ED2E1-C75B-443c-BD7C-FC03B2F08C17}', value: 'System.ControlPanel.Category', type: REG_SZ, data: '5', errorAction: ignore}
@@ -249,6 +219,8 @@ actions:
   - !registryValue: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\ControlPanel\NameSpace\{D15ED2E1-C75B-443c-BD7C-FC03B2F08C17}', value: '', type: REG_SZ, data: 'All Tasks', errorAction: ignore}
   - !registryValue: {path: 'HKLM\SOFTWARE\Microsoft\WindowsRuntime\ActivatableClassId\ValueBanner.IdealStateFeatureControlProvider', value: 'ActivationType', type: REG_DWORD, data: '4294967295', errorAction: ignore}
   - !registryValue: {path: 'HKLM\SOFTWARE\Microsoft\WindowsRuntime\ActivatableClassId\ValueBanner.IdealStateFeatureControlProvider', value: 'Server', type: REG_SZ, data: '', errorAction: ignore}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Microsoft\WindowsRuntime\ActivatableClassId\ValueBanner.IdealStateFeatureControlPolicy', value: 'ActivationType', type: REG_DWORD, data: '4294967295', builds: [ '>=22000' ], errorAction: ignore}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Microsoft\WindowsRuntime\ActivatableClassId\ValueBanner.IdealStateFeatureControlPolicy', value: 'Server', type: REG_SZ, data: '', builds: [ '>=22000' ], errorAction: ignore}
   - !registryValue: {path: 'HKLM\SOFTWARE\Microsoft\PolicyManager\default\Settings\AllowOnlineTips', value: 'value', type: REG_DWORD, data: '0', errorAction: ignore}
   - !registryValue: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer', value: 'AllowOnlineTips', type: REG_DWORD, data: '0', errorAction: ignore}
   - !registryValue: {path: 'HKCU\Control Panel\Desktop\WindowMetrics', value: 'PaddedBorderWidth', type: REG_SZ, data: '0', errorAction: ignore}
@@ -270,25 +242,15 @@ actions:
   - !registryValue: {path: 'HKCU\Control Panel\Desktop', value: 'MouseHoverTime', type: REG_SZ, data: '20', errorAction: ignore}
   - !registryValue: {path: 'HKCU\Control Panel\Desktop', value: 'ActiveWndTrkTimeout', type: REG_DWORD, data: '10', errorAction: ignore}
   - !registryValue: {path: 'HKU\.DEFAULT\Control Panel\Desktop', value: 'ActiveWndTrkTimeout', type: REG_DWORD, data: '10', errorAction: ignore}
-  - !registryValue: {path: 'HKCU\Control Panel\Desktop', value: 'AutoEndTasks', type: REG_SZ, data: '1', errorAction: ignore}
-  - !registryValue: {path: 'HKU\.DEFAULT\Control Panel\Desktop', value: 'AutoEndTasks', type: REG_SZ, data: '1', errorAction: ignore}
-  - !registryValue: {path: 'HKCU\Control Panel\Desktop', value: 'HungAppTimeout', type: REG_SZ, data: '2000', errorAction: ignore}
-  - !registryValue: {path: 'HKU\.DEFAULT\Control Panel\Desktop', value: 'HungAppTimeout', type: REG_SZ, data: '2000', errorAction: ignore}
-  - !registryValue: {path: 'HKCU\Control Panel\Desktop', value: 'WaitToKillAppTimeout', type: REG_SZ, data: '2000', errorAction: ignore}
-  - !registryValue: {path: 'HKU\.DEFAULT\Control Panel\Desktop', value: 'WaitToKillAppTimeout', type: REG_SZ, data: '2000', errorAction: ignore}
-  - !registryValue: {path: 'HKCU\Control Panel\Desktop', value: 'LowLevelHooksTimeout', type: REG_SZ, data: '1000', errorAction: ignore}
-  - !registryValue: {path: 'HKU\.DEFAULT\Control Panel\Desktop', value: 'LowLevelHooksTimeout', type: REG_SZ, data: '1000', errorAction: ignore}
-  - !registryValue: {path: 'HKLM\SYSTEM\CurrentControlSet\Control', value: 'WaitToKillServiceTimeout', type: REG_SZ, data: '2000', errorAction: ignore}
+  - !registryValue: {path: 'HKCU\Control Panel\Desktop', value: 'HungAppTimeout', type: REG_SZ, data: '3000', errorAction: ignore}
+  - !registryValue: {path: 'HKU\.DEFAULT\Control Panel\Desktop', value: 'HungAppTimeout', type: REG_SZ, data: '3000', errorAction: ignore}
+  - !registryValue: {path: 'HKCU\Control Panel\Desktop', value: 'WaitToKillAppTimeout', type: REG_SZ, data: '5000', errorAction: ignore}
+  - !registryValue: {path: 'HKU\.DEFAULT\Control Panel\Desktop', value: 'WaitToKillAppTimeout', type: REG_SZ, data: '5000', errorAction: ignore}
+  - !registryValue: {path: 'HKLM\SYSTEM\CurrentControlSet\Control', value: 'WaitToKillServiceTimeout', type: REG_SZ, data: '3000', errorAction: ignore}
   - !registryValue: {path: 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Serialize', value: 'StartupDelayInMSec', type: REG_DWORD, data: '0', errorAction: ignore}
   - !registryValue: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System', value: 'verbosestatus', type: REG_DWORD, data: '1', errorAction: ignore}
   - !registryValue: {path: 'HKCU\Control Panel\Sound', value: 'Beep', type: REG_SZ, data: 'no', errorAction: ignore}
   - !registryValue: {path: 'HKU\.DEFAULT\Control Panel\Sound', value: 'Beep', type: REG_SZ, data: 'no', errorAction: ignore}
-  - !registryValue: {path: 'HKCU\Control Panel\Mouse', value: 'MouseSpeed', type: REG_SZ, data: '0', errorAction: ignore}
-  - !registryValue: {path: 'HKCU\Control Panel\Mouse', value: 'MouseThreshold1', type: REG_SZ, data: '0', errorAction: ignore}
-  - !registryValue: {path: 'HKCU\Control Panel\Mouse', value: 'MouseThreshold2', type: REG_SZ, data: '0', errorAction: ignore}
-  - !registryValue: {path: 'HKU\.DEFAULT\Control Panel\Mouse', value: 'MouseSpeed', type: REG_SZ, data: '0', errorAction: ignore}
-  - !registryValue: {path: 'HKU\.DEFAULT\Control Panel\Mouse', value: 'MouseThreshold1', type: REG_SZ, data: '0', errorAction: ignore}
-  - !registryValue: {path: 'HKU\.DEFAULT\Control Panel\Mouse', value: 'MouseThreshold2', type: REG_SZ, data: '0', errorAction: ignore}
   - !registryValue: {path: 'HKCU\Control Panel\Cursors', value: 'GestureVisualization', type: REG_DWORD, data: '0', errorAction: ignore}
   - !registryValue: {path: 'HKCU\Control Panel\Cursors', value: 'ContactVisualization', type: REG_DWORD, data: '0', errorAction: ignore}
   - !registryValue: {path: 'HKCU\Control Panel\Accessibility\AudioDescription', value: 'Flags', type: REG_SZ, data: '0', errorAction: ignore}
@@ -312,9 +274,6 @@ actions:
   - !registryValue: {path: 'HKCU\SOFTWARE\Microsoft\Ease of Access', value: 'selfvoice', type: REG_DWORD, data: '0', errorAction: ignore}
   - !registryValue: {path: 'HKCU\Software\Microsoft\Narrator\NoRoam', value: 'WinEnterLaunchEnabled', type: REG_DWORD, data: '0', errorAction: ignore}
   - !registryKey: {path: 'HKCU\Control Panel\Input Method\Hot Keys\00000104', operation: delete, errorAction: ignore}
-  - !registryValue: {path: 'HKCU\Keyboard Layout\Toggle', value: 'Layout Hotkey', type: REG_DWORD, data: '3', errorAction: ignore}
-  - !registryValue: {path: 'HKCU\Keyboard Layout\Toggle', value: 'Language Hotkey', type: REG_DWORD, data: '3', errorAction: ignore}
-  - !registryValue: {path: 'HKCU\Keyboard Layout\Toggle', value: 'Hotkey', type: REG_DWORD, data: '3', errorAction: ignore}
   - !registryValue: {path: 'HKCU\SOFTWARE\Microsoft\TabletTip\1.7', value: 'EnableAutocorrection', type: REG_DWORD, data: '0', errorAction: ignore}
   - !registryValue: {path: 'HKLM\SOFTWARE\Microsoft\TabletTip\1.7', value: 'EnableAutocorrection', type: REG_DWORD, data: '0', errorAction: ignore}
   - !registryValue: {path: 'HKCU\SOFTWARE\Microsoft\TabletTip\1.7', value: 'EnableSpellchecking', type: REG_DWORD, data: '0', errorAction: ignore}
@@ -357,8 +316,6 @@ actions:
   - !registryKey: {path: 'HKLM\SYSTEM\CurrentControlSet\Control\Network\NewNetworkWindowOff', operation: add, errorAction: ignore}
   - !registryValue: {path: 'HKLM\SYSTEM\CurrentControlSet\Control\Session Manager', value: 'DisableWpbtExecution', type: REG_DWORD, data: '1', errorAction: ignore}
   - !registryValue: {path: 'HKLM\SYSTEM\CurrentControlSet\Control\CrashControl', value: 'AutoReboot', type: REG_DWORD, data: '0', errorAction: ignore}
-  - !registryValue: {path: 'HKLM\SYSTEM\CurrentControlSet\Control\CrashControl', value: 'CrashDumpEnabled', type: REG_DWORD, data: '0', errorAction: ignore}
-  - !registryValue: {path: 'HKLM\SYSTEM\CurrentControlSet\Control\CrashControl', value: 'LogEvent', type: REG_DWORD, data: '0', errorAction: ignore}
   - !registryValue: {path: 'HKLM\SYSTEM\CurrentControlSet\Control\CrashControl', value: 'DisplayParameters', type: REG_DWORD, data: '1', errorAction: ignore}
   - !registryValue: {path: 'HKLM\SYSTEM\CurrentControlSet\Control\CrashControl\StorageTelemetry', value: 'DeviceDumpEnabled', type: REG_DWORD, data: '0', errorAction: ignore}
   - !registryValue: {path: 'HKCU\Control Panel\Quick Actions\Control Center\Unpinned', value: 'Microsoft.QuickAction.Connect', type: REG_NONE, data: '', builds: [ '<22000' ], errorAction: ignore}
